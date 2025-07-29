@@ -1,0 +1,11 @@
+{
+    "psr-4": {
+        "app\\": "src/",
+        "core\\": "core/"
+    },
+    "require": {
+        "symfony/var-dumper": "^7.3",
+        "php-di/php-di": "^7.0",
+        "vlucas/phpdotenv": "^5.6"
+    }
+}
