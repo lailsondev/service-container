@@ -9,7 +9,7 @@ class Router
     private string $method;
 
     public function __construct(
-        private Container $container
+        private ContainerInterface $container
     )
     {}
 
@@ -29,10 +29,12 @@ class Router
         {
             if (class_exists($this->controller)) {
                 $controller = $this->container->get($this->controller);
-                $method = new ReflectionMethod($controller, $this->method);
                 if (method_exists($controller, $this->method)) {
                     return $controller->{$this->method}(
-                        ...$this->container->resolveParameters($method)
+                        ...$this->container->resolveContainer->parameters(
+                            new ReflectionMethod($controller, $this->method),
+                            $this->container
+                        )
                     );
                 }
             }
